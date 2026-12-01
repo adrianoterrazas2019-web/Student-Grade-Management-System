@@ -1,5 +1,6 @@
 """my new project"""
 
+import utils 
 from classes.student import Student
 from classes.teacher import Teacher
 from classes.course import Course
@@ -7,6 +8,27 @@ from classes.grade import Grade
 
 def main():
     print("This is my GISMA Python Project!")
+    utils.display_menu()
+    choice = utils.get_user_choice()
+
+    if choice == "1":
+        print ("Add Student")
+    elif choice == "2":
+        print ("Add Teacher")
+    elif choice == "3":
+        print ("Add Course")
+    elif choice == "4":
+        print ("Assign grade")
+    elif choice == "5":
+        print ("Dissplay Student Information")
+    elif choice == "6":
+        print("Calculate Student Average")
+    elif choice == "7":
+        print ("Calculate Course Average")
+    elif choice == "8":
+        print ("EXIT")
+    else: 
+        print ("Invalid option")
 
 if __name__ == '__main__':
     main()
@@ -71,9 +93,7 @@ print (grade1.get_info())
 print (grade1.is_valid_grade())
 print (grade2.is_valid_grade())
 
-if grade2.is_valid_grade() and grade2.student_id == student1.student_id and grade2.course_id == course1.course_id:
-    student1.update_grade(course1.course_name, grade2.grade)
-else:
-    print("Validation failed")
-    
-print (student1.grades)
+utils.assign_grade(student1, course1, grade1)
+utils.assign_grade(student1, course1, grade2)
+
+print (student1.grades)    
