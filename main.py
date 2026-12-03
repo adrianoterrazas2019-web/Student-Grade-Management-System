@@ -8,27 +8,34 @@ from classes.grade import Grade
 
 def main():
     print("This is my GISMA Python Project!")
-    utils.display_menu()
-    choice = utils.get_user_choice()
+    running = True
+    students = []
 
-    if choice == "1":
-        print ("Add Student")
-    elif choice == "2":
-        print ("Add Teacher")
-    elif choice == "3":
-        print ("Add Course")
-    elif choice == "4":
-        print ("Assign grade")
-    elif choice == "5":
-        print ("Dissplay Student Information")
-    elif choice == "6":
-        print("Calculate Student Average")
-    elif choice == "7":
-        print ("Calculate Course Average")
-    elif choice == "8":
-        print ("EXIT")
-    else: 
-        print ("Invalid option")
+    while running:
+        utils.display_menu()
+        choice = utils.get_user_choice()
+
+        if choice == "1":
+            print ("Add Student")
+            student_id = int(input("Enter Students ID: "))
+            first_name = input("Enter First name: ")
+        elif choice == "2":
+            print ("Add Teacher")
+        elif choice == "3":
+            print ("Add Course")
+        elif choice == "4":
+            print ("Assign grade")
+        elif choice == "5":
+            print ("Dissplay Student Information")
+        elif choice == "6":
+            print("Calculate Student Average")
+        elif choice == "7":
+            print ("Calculate Course Average")
+        elif choice == "8":
+            print ("EXIT")
+            running = False
+        else: 
+            print ("Invalid option")
 
 if __name__ == '__main__':
     main()
